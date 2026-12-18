@@ -109,7 +109,7 @@ function rwGeoRenderLevel(field) {
         ? list.map(function(name) {
             return '<li onclick="rwGeoDrill(\'' + field + '\', \'' + rwEsc(name) + '\')">' + rwGeoDisplayLabel(field, name) + '</li>';
           }).join('')
-        : '<li style="color:#6b7280">No runs here yet.</li>';
+        : '<li class="rw-empty">No runs here yet.</li>';
     document.getElementById('rw-geo-modal').style.display = 'flex';
 }
 
@@ -187,7 +187,7 @@ function rwLoadAllRuns() {
     });
 }
 
-/* â”€â”€ FORMAT HELPERS â”€â”€ */
+/* ── FORMAT HELPERS ── */
 function fmtDist(km) {
     if (!km) return '0 km';
     return km >= 1 ? km.toFixed(2) + ' km' : Math.round(km * 1000) + ' m';
@@ -231,7 +231,7 @@ function makeCard(val, lbl, sub, clickable, onclick) {
         '</div>';
 }
 
-/* â”€â”€ FILTERS â”€â”€ */
+/* ── FILTERS ── */
 function rwGetFilters() {
     var filters = [];
     if (rwState.year && rwState.month) {
@@ -307,7 +307,7 @@ function rwRenderLabel() {
     if (el) el.textContent = label + ' · ' + count + ' ' + (count === 1 ? singular : plural);
 }
 
-/* â”€â”€ STAT CARDS â”€â”€ */
+/* ── STAT CARDS ── */
 function rwRenderStats(runs) {
     var totalDist = runs.reduce(function(a,r) { return a + (r.distance_km||0); }, 0);
     var totalSec = runs.reduce(function(a,r) { return a + (r.duration_sec||0); }, 0);
@@ -342,7 +342,7 @@ function rwRenderStats(runs) {
     if (sub) sub.textContent = runs.length + ' ' + (runs.length === 1 ? singular : plural) + ' · ' + fmtDist(totalDist);
 }
 
-/* â”€â”€ AGGREGATOR HELPERS â”€â”€ */
+/* ── AGGREGATOR HELPERS ── */
 function rwBestMonth(runs) {
     var map = {};
     runs.forEach(function(r) {
@@ -473,7 +473,7 @@ function rwLowestHRRun(runs, minKm) {
     return best;
 }
 
-/* â”€â”€ ALL-TIME RECORDS â”€â”€ */
+/* ── ALL-TIME RECORDS ── */
 function rwRenderRecords(runs) {
     var onlyRuns = runs.filter(function(r) { return r.activity_type === 'Run'; });
     var bMonth = rwBestMonth(runs);
@@ -522,18 +522,17 @@ function rwRenderRecords(runs) {
     if (el) el.innerHTML = html;
 }
 
-/* â”€â”€ RECENT RUNS â”€â”€ */
+/* ── RECENT RUNS ── */
 function rwRenderRecentRuns(runs) {
     var el = document.getElementById('rw-recent-runs');
     if (!el) return;
     var recent = runs.slice(0, 10);
-    var actLabel = rwFocusActivity ? rwFocusActivity + 's' : 'Activities';
+    var actLabel = rwFocusActivity ? rwFocusActivity.toLowerCase() + 's' : 'activities';
     var titleEl = document.querySelector('.rw-recent-title');
     if (titleEl) titleEl.textContent = 'Recent ' + actLabel;
     var html = '<div class="rw-run-row header">' +
-        '<span>Date</span><span>Activity</span><span style="text-align:right">Dist</span>' +
-        '<span style="text-align:right">Pace</span><span style="text-align:right">HR</span>' +
-        '<span style="text-align:right">Time</span></div>';
+        '<span>Date</span><span>Activity</span><span>Dist</span>' +
+        '<span>Pace</span><span>HR</span><span>Time</span></div>';
     recent.forEach(function(r) {
         var hr = r.avg_heart_rate ? Math.round(r.avg_heart_rate) + ' bpm' : '--';
         html += '<div class="rw-run-row" onclick="rwOpenDetail(\'' + r.name + '\')">' +
@@ -549,7 +548,7 @@ function rwRenderRecentRuns(runs) {
     el.innerHTML = html;
 }
 
-/* â”€â”€ WEEKLY TABLE â”€â”€ */
+/* ── WEEKLY TABLE ── */
 function rwRenderWeeklyTable(runs) {
     var el = document.getElementById('rw-weekly-table');
     if (!el) return;
@@ -588,7 +587,7 @@ function rwRenderWeeklyTable(runs) {
     el.innerHTML = html;
 }
 
-/* â”€â”€ MONTHLY TABLE â”€â”€ */
+/* ── MONTHLY TABLE ── */
 function rwRenderMonthlyTable(runs) {
     var el = document.getElementById('rw-monthly-table');
     if (!el) return;
@@ -622,7 +621,7 @@ function rwRenderMonthlyTable(runs) {
     el.innerHTML = html;
 }
 
-/* â”€â”€ YEARLY TABLE â”€â”€ */
+/* ── YEARLY TABLE ── */
 function rwRenderYearlyTable(runs) {
     var el = document.getElementById('rw-yearly-table');
     if (!el) return;
@@ -643,7 +642,7 @@ function rwRenderYearlyTable(runs) {
         var avgHR = m.hrCount ? Math.round(m.hrSum/m.hrCount) + ' bpm' : '--';
         var barW = Math.round((m.dist/maxDist)*60);
         var distCell = '<div class="rw-bar-cell"><div class="rw-bar" style="width:' + barW + 'px"></div>' + fmtDist(m.dist) + '</div>';
-        html += '<tr><td class="' + (k===bestKey ? 'rw-yr-best' : '') + '">' + k + (k===bestKey ? ' â˜…' : '') + '</td>' +
+        html += '<tr><td class="' + (k===bestKey ? 'rw-yr-best' : '') + '">' + k + (k===bestKey ? ' \u2605' : '') + '</td>' +
             '<td>' + m.count + '</td><td>' + distCell + '</td><td>' + fmtPace(m.dist,m.sec) + '</td>' +
             '<td>' + avgHR + '</td><td>' + Math.round(m.elev) + ' m</td></tr>';
     });
@@ -651,7 +650,7 @@ function rwRenderYearlyTable(runs) {
     el.innerHTML = html;
 }
 
-/* â”€â”€ MODALS â”€â”€ */
+/* ── MODALS ── */
 function rwShowMonthModal(monthKey) {
     var runs = rwAllRuns.filter(function(r) { return r.date.slice(0,7) === monthKey; });
     var rows = runs.map(function(r) {
@@ -701,7 +700,7 @@ function rwOpenDetail(name) {
     window.open('/run-detail?name=' + name, '_blank');
 }
 
-/* â”€â”€ TICKER â”€â”€ */
+/* ── TICKER ── */
 function rwRenderTicker() {
     var page = rwState.tickerPage;
     var pageSize = 4;
@@ -709,9 +708,9 @@ function rwRenderTicker() {
     var items = rwTickerRuns.slice(start, start + pageSize);
     var totalPages = Math.ceil(rwTickerRuns.length / pageSize);
     var html = items.map(function(r) {
-        var emoji = r.activity_type === 'Swimming' ? 'ðŸ„' : r.activity_type === 'Cycling' ? 'ðŸš´' : r.activity_type === 'Walk' ? 'ðŸš¶' : 'ðŸƒ';
+        var dot = r.activity_type === 'Swimming' ? 'swim' : r.activity_type === 'Cycling' ? 'cycle' : r.activity_type === 'Walk' ? 'walk' : 'run';
         return '<div class="rw-ticker-item" onclick="rwOpenDetail(\'' + r.name + '\')">' +
-            emoji + ' ' + fmtDate(r.date) + ' · ' + (r.location||'') +
+            '<i class="rw-tick-dot rw-tick-' + dot + '"></i>' + fmtDate(r.date) + ' · ' + (r.location||'') +
             ' · ' + fmtDist(r.distance_km||0) +
             (r.duration_sec ? ' · ' + fmtPace(r.distance_km, r.duration_sec) : '') + '</div>';
     }).join('');
@@ -753,12 +752,13 @@ function rwSyncOnce(src) {
 function rwSync(src) {
     var cfg = RW_SYNC[src];
     var btn = document.getElementById(cfg.btn);
-    var idle = '↻ Sync ' + cfg.label;
+    var lbl = btn ? (btn.querySelector('.rw-btn-label') || btn) : null;
+    var idle = 'Sync ' + cfg.label;
     var totals = { imported: 0, linked: 0 };
     if (btn) btn.disabled = true;
 
     function step() {
-        if (btn) btn.textContent = 'Syncing ' + cfg.label + '...' + (totals.imported ? ' (' + totals.imported + ' new)' : '');
+        if (lbl) lbl.textContent = 'Syncing ' + cfg.label + '...' + (totals.imported ? ' (' + totals.imported + ' new)' : '');
         return rwSyncOnce(src).then(function(result) {
             totals.imported += result.imported || 0;
             totals.linked += result.linked || 0;
@@ -767,7 +767,7 @@ function rwSync(src) {
     }
 
     function done(errMsg) {
-        if (btn) { btn.textContent = idle; btn.disabled = false; }
+        if (btn) { lbl.textContent = idle; btn.disabled = false; }
         rwLoadAllRuns(); rwSearch(); rwLoadTicker();
         var summary = totals.imported + ' new, ' + totals.linked + ' already in journal (linked)';
         alert(errMsg ? (cfg.label + ' sync failed: ' + errMsg + ' (' + summary + ' before the error.)')

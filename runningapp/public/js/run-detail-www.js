@@ -23,6 +23,7 @@ function rdRender(run) {
     var hasAlt = pts.some(function(p) { return p.ele != null && !isNaN(p.ele); });
 
     document.getElementById('rd-title').textContent = title;
+    document.title = title + ' — Run Journal';
     document.getElementById('rd-meta').textContent = dateStr + (run.location ? ' · ' + run.location : '');
     document.getElementById('rd-notes').value = run.notes || '';
 
@@ -43,16 +44,22 @@ function rdRender(run) {
         rdStat('Avg / Max HR', avgHR + ' / ' + maxHR, 'bpm');
 
     if (pts.length > 0) rdInitMap(pts);
+    else document.getElementById('rd-map').classList.add('rd-map-empty');
     if (hasAlt) rdDrawElevation(pts);
     if (splits.length > 0) rdRenderSplits(splits);
 }
 
 function rdStat(label, val, unit, accent) {
-    return '<div class="rd-stat">' +
-        '<div class="rd-stat-label">' + label + '</div>' +
-        '<div class="rd-stat-val" style="' + (accent ? '' : 'color:#f1f5f9') + '">' + val + '</div>' +
+    return '<div class="rd-stat' + (accent ? ' rd-stat-accent' : '') + '">' +
+        '<div class="rd-stat-val">' + val + '</div>' +
         '<div class="rd-stat-unit">' + unit + '</div>' +
+        '<div class="rd-stat-label">' + label + '</div>' +
         '</div>';
+}
+
+function rdToken(name, fallback) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name);
+    return (v && v.trim()) || fallback;
 }
 
 function rdInitMap(pts) {
@@ -61,10 +68,10 @@ function rdInitMap(pts) {
         attribution:'© OpenStreetMap contributors', maxZoom:18
     }).addTo(map);
     var latlngs = pts.map(function(p) { return [p.lat, p.lon || p.lng]; });
-    var poly = L.polyline(latlngs, {color:'#ea580c', weight:3, opacity:0.9}).addTo(map);
+    var poly = L.polyline(latlngs, {color:rdToken('--rj-accent', '#C2410C'), weight:4, opacity:0.95}).addTo(map);
     map.fitBounds(poly.getBounds(), {padding:[30,30]});
-    L.circleMarker(latlngs[0], {radius:7, color:'#fff', fillColor:'#22c55e', fillOpacity:1, weight:2}).addTo(map).bindTooltip('Start');
-    L.circleMarker(latlngs[latlngs.length-1], {radius:7, color:'#fff', fillColor:'#ef4444', fillOpacity:1, weight:2}).addTo(map).bindTooltip('End');
+    L.circleMarker(latlngs[0], {radius:7, color:'#fff', fillColor:rdToken('--rj-success', '#15803D'), fillOpacity:1, weight:2}).addTo(map).bindTooltip('Start');
+    L.circleMarker(latlngs[latlngs.length-1], {radius:7, color:'#fff', fillColor:rdToken('--rj-on-surface', '#1C1917'), fillOpacity:1, weight:2}).addTo(map).bindTooltip('End');
 }
 
 function rdDrawElevation(pts) {
@@ -72,17 +79,17 @@ function rdDrawElevation(pts) {
     if (elevPts.length < 2) return;
     var alts = elevPts.map(function(p) { return p.ele; });
     var mn = Math.min.apply(null, alts), mx = Math.max.apply(null, alts);
-    var W = 820, H = 80, pad = 4;
+    var W = 820, H = 96, pad = 4;
     var sx = function(i) { return (i / (elevPts.length-1)) * W; };
     var sy = function(a) { return H - pad - ((a-mn)/(mx-mn||1)) * (H-pad*2); };
     var d = 'M0,' + sy(alts[0]);
     for (var i = 1; i < alts.length; i++) d += ' L' + sx(i).toFixed(1) + ',' + sy(alts[i]).toFixed(1);
     var fill = d + ' L' + W + ',' + H + ' L0,' + H + ' Z';
     var svg = document.getElementById('rd-elev');
-    svg.innerHTML = '<defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="0.35"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.03"/></linearGradient></defs>' +
+    svg.innerHTML = '<defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.28"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></linearGradient></defs>' +
         '<path d="' + fill + '" fill="url(#eg)"/>' +
-        '<path d="' + d + '" fill="none" stroke="#ea580c" stroke-width="2"/>';
-    document.getElementById('rd-elev-section').style.display = '';
+        '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+    document.getElementById('rd-elev-section').hidden = false;
 }
 
 function rdCalcSplits(pts, totalSec, totalKm) {
@@ -140,7 +147,7 @@ function rdRenderSplits(splits) {
             '</div>';
     }).join('');
     document.getElementById('rd-splits').innerHTML = html;
-    document.getElementById('rd-splits-section').style.display = '';
+    document.getElementById('rd-splits-section').hidden = false;
 }
 
 function rdParsePoints(raw) {

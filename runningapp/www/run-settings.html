@@ -6,47 +6,18 @@
   <meta name="csrf-token" content="{{ csrf_token }}">
   <title>Settings — Run Journal</title>
   <link rel="stylesheet" href="/assets/runningapp/css/run-journal-www.css">
-  <style>
-    .rs-wrap { max-width:520px; margin:0 auto; padding:24px 16px 60px; }
-    .rs-back { color:#9ca3af; font-size:13px; text-decoration:none; }
-    .rs-back:hover { color:#f1f5f9; }
-    .rs-card { background:#1f2937; border:1px solid #374151; border-radius:10px; padding:20px; margin-top:20px; }
-    .rs-card-title { font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:4px; }
-    .rs-card-sub { font-size:12px; color:#9ca3af; margin-bottom:16px; }
-    .rs-field { margin-bottom:14px; }
-    .rs-label { display:block; color:#9ca3af; font-size:12px; margin-bottom:6px; }
-    .rs-input, .rs-select {
-      width:100%; box-sizing:border-box; background:#111827; border:1px solid #374151;
-      color:#f1f5f9; padding:8px 12px; border-radius:6px; font-size:14px;
-    }
-    .rs-row { display:flex; gap:12px; }
-    .rs-row > .rs-field { flex:1; }
-    .rs-btn { background:#3b82f6; color:#fff; border:none; padding:10px 16px; border-radius:6px; font-size:14px; cursor:pointer; }
-    .rs-btn:hover { background:#2563eb; }
-    .rs-btn-danger { background:#374151; color:#f87171; border:1px solid #4b5563; }
-    .rs-btn-danger:hover { background:#4b5563; }
-    .rs-status { display:inline-flex; align-items:center; gap:6px; font-size:13px; margin-bottom:14px; }
-    .rs-dot { width:8px; height:8px; border-radius:50%; }
-    .rs-dot.on { background:#22c55e; }
-    .rs-dot.off { background:#6b7280; }
-    .rs-msg { font-size:13px; margin-top:10px; display:none; }
-    .rs-msg.ok { color:#22c55e; }
-    .rs-msg.err { color:#ef4444; }
-    .rs-gate { text-align:center; padding:80px 20px; color:#9ca3af; }
-    .rs-link-box { background:#111827; border:1px solid #374151; border-radius:6px; padding:10px; font-size:12px; word-break:break-all; color:#9ca3af; margin-top:10px; }
-  </style>
 </head>
 <body>
   <div class="rw-app">
-    <div class="rw-header">
-      <div class="rw-logo">
-        <div class="rw-logo-icon">&#9673;</div>
-        <div>
+    <header class="rw-header">
+      <div class="rw-header-inner" style="max-width:560px">
+        <a class="rw-logo" href="/run-journal">
+          <div class="rw-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3 0 4-2 6-6s3-6 6-6"/><path d="M15 5l3 0 0 3"/><circle cx="6" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></div>
           <div class="rw-logo-title">Settings</div>
-          <div class="rw-logo-sub"><a class="rs-back" href="/run-journal">&larr; Back to journal</a></div>
-        </div>
+        </a>
+        <a class="rw-btn" href="/run-journal">&larr; <span class="rw-btn-label">Back to journal</span></a>
       </div>
-    </div>
+    </header>
 
     <div class="rs-wrap" id="rs-gate">
       <div class="rs-gate">Checking login&hellip;</div>
@@ -142,7 +113,7 @@
           <button class="rs-btn" style="margin-top:10px" onclick="rsImportLooseFiles()">Import</button>
         </div>
 
-        <div id="rs-import-progress" style="display:none;color:#9ca3af;font-size:13px;margin-top:12px">Importing&hellip; this can take a while for a large history, don't close this tab.</div>
+        <div id="rs-import-progress" class="rs-progress" style="display:none">Importing&hellip; this can take a while for a large history, don't close this tab.</div>
         <div class="rs-msg" id="rs-import-msg"></div>
       </div>
 

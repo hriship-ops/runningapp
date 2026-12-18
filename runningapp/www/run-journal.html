@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <title>Run Journal</title>
   <link rel="stylesheet" href="/assets/runningapp/css/run-journal-www.css">
 </head>
@@ -10,126 +12,142 @@
   <div class="rw-app">
 
     <!-- HEADER -->
-    <div class="rw-header">
-      <div class="rw-logo">
-        <div class="rw-logo-icon">&#9673;</div>
-        <div>
-          <div class="rw-logo-title">Run Journal</div>
-          <div class="rw-logo-sub" id="rw-total-sub">Loading...</div>
+    <header class="rw-header">
+      <div class="rw-header-inner">
+        <a class="rw-logo" href="/run-journal">
+          <div class="rw-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3 0 4-2 6-6s3-6 6-6"/><path d="M15 5l3 0 0 3"/><circle cx="6" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></div>
+          <div>
+            <div class="rw-logo-title">Run Journal</div>
+            <div class="rw-logo-sub" id="rw-total-sub">Loading&hellip;</div>
+          </div>
+        </a>
+        <div class="rw-header-actions">
+          <button class="rw-btn rw-btn-primary" id="rw-sync-garmin-btn" onclick="rwSync('garmin')" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
+            <span class="rw-btn-label">Sync Garmin</span>
+          </button>
+          <a class="rw-btn" id="rw-settings-btn" href="/run-settings" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <span class="rw-btn-label">Settings</span>
+          </a>
+          <button class="rw-btn" id="rw-login-btn" onclick="rwShowLogin()">Log in</button>
+          <button class="rw-btn" id="rw-logout-btn" onclick="rwLogout()" hidden>Log out</button>
         </div>
       </div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <button class="rw-btn-import" id="rw-sync-garmin-btn" onclick="rwSync('garmin')" style="display:none">&#8635; Sync Garmin</button>
-        <a class="rw-btn-import" id="rw-settings-btn" href="/run-settings" style="display:none;background:#374151;text-decoration:none">&#9881; Settings</a>
-        <button class="rw-btn-import" id="rw-login-btn" onclick="rwShowLogin()" style="background:#374151">&#128274; Login</button>
-        <button class="rw-btn-import" id="rw-logout-btn" onclick="rwLogout()" style="display:none;background:#374151">&#128275; Logout</button>
-      </div>
-    </div>
+    </header>
 
-    <!-- LOCATION SUMMARY -->
-    <div class="rw-geo-section">
-      <div class="rw-geo-cards">
-        <div class="rw-geo-card" onclick="rwOpenGeoModal('countries')">
-          <div class="rw-geo-val" id="rw-geo-country-count">&hellip;</div>
-          <div class="rw-geo-lbl">&#127760; Countries</div>
+    <main class="rw-container">
+
+      <!-- LOCATION SUMMARY -->
+      <section class="rw-geo-section">
+        <div class="rw-geo-cards">
+          <div class="rw-geo-card" onclick="rwOpenGeoModal('countries')">
+            <div class="rw-geo-val" id="rw-geo-country-count">&hellip;</div>
+            <div class="rw-geo-lbl">Countries</div>
+          </div>
+          <div class="rw-geo-card" onclick="rwOpenGeoModal('states')">
+            <div class="rw-geo-val" id="rw-geo-state-count">&hellip;</div>
+            <div class="rw-geo-lbl">States</div>
+          </div>
+          <div class="rw-geo-card" onclick="rwOpenGeoModal('districts')">
+            <div class="rw-geo-val" id="rw-geo-district-count">&hellip;</div>
+            <div class="rw-geo-lbl">Districts</div>
+          </div>
         </div>
-        <div class="rw-geo-card" onclick="rwOpenGeoModal('states')">
-          <div class="rw-geo-val" id="rw-geo-state-count">&hellip;</div>
-          <div class="rw-geo-lbl">States</div>
-        </div>
-        <div class="rw-geo-card" onclick="rwOpenGeoModal('districts')">
-          <div class="rw-geo-val" id="rw-geo-district-count">&hellip;</div>
-          <div class="rw-geo-lbl">Districts</div>
+      </section>
+
+      <!-- RECENT STRIP -->
+      <div class="rw-ticker-wrap">
+        <div class="rw-ticker-label">Latest</div>
+        <div class="rw-ticker-items" id="rw-ticker"></div>
+        <div class="rw-ticker-nav">
+          <button onclick="rwTickerPrev()" aria-label="Newer">&#8249;</button>
+          <span id="rw-ticker-page">1/1</span>
+          <button onclick="rwTickerNext()" aria-label="Older">&#8250;</button>
         </div>
       </div>
-    </div>
+
+      <!-- PERIOD + FOCUS -->
+      <div class="rw-toolbar">
+        <div class="rw-focus-bar">
+          <span class="rw-focus-label">Focus on</span>
+          <button class="rw-focus-btn active" onclick="rwSetFocus('Run')">Runs</button>
+          <button class="rw-focus-btn" onclick="rwSetFocus('Swimming')">Swims</button>
+          <button class="rw-focus-btn" onclick="rwSetFocus('Cycling')">Cycling</button>
+          <button class="rw-focus-btn" onclick="rwSetFocus('Walk')">Walks</button>
+          <button class="rw-focus-btn" onclick="rwSetFocus('')">All</button>
+        </div>
+        <div class="rw-filters">
+          <select id="rw-year" aria-label="Year"></select>
+          <select id="rw-month" aria-label="Month">
+            <option value="">All months</option>
+            <option value="01">January</option>
+            <option value="02">February</option>
+            <option value="03">March</option>
+            <option value="04">April</option>
+            <option value="05">May</option>
+            <option value="06">June</option>
+            <option value="07">July</option>
+            <option value="08">August</option>
+            <option value="09">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+          <button class="rw-btn-search" onclick="rwSearch()">Show</button>
+          <button class="rw-btn-reset" onclick="rwReset()">This month</button>
+        </div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <section class="rw-section rw-section-tight">
+        <div class="rw-section-head"><h2 class="rw-section-label" id="rw-section-label">Loading&hellip;</h2></div>
+        <div class="rw-cards-grid" id="rw-cards"></div>
+      </section>
+
+      <!-- ALL-TIME RECORDS -->
+      <section class="rw-section">
+        <div class="rw-section-head"><h2 class="rw-section-label">All-time records</h2></div>
+        <div class="rw-cards-grid rw-records-grid" id="rw-records"></div>
+      </section>
+
+      <!-- RECENT RUNS -->
+      <section class="rw-recent-section">
+        <h2 class="rw-recent-title">Recent runs</h2>
+        <div id="rw-recent-runs">Loading&hellip;</div>
+      </section>
+
+      <!-- WEEKLY SUMMARY -->
+      <section class="rw-table-section">
+        <h2 class="rw-table-title">Last 8 weeks</h2>
+        <div id="rw-weekly-table">Loading&hellip;</div>
+      </section>
+
+      <!-- MONTHLY SUMMARY -->
+      <section class="rw-table-section">
+        <h2 class="rw-table-title">Last 12 months</h2>
+        <div id="rw-monthly-table">Loading&hellip;</div>
+      </section>
+
+      <!-- YEARLY SUMMARY -->
+      <section class="rw-table-section">
+        <h2 class="rw-table-title">By year</h2>
+        <div id="rw-yearly-table">Loading&hellip;</div>
+      </section>
+
+    </main>
 
     <!-- GEO DRILL-DOWN MODAL -->
     <div class="rw-modal-overlay" id="rw-geo-modal" style="display:none" onclick="rwCloseGeoModal(event)">
-      <div class="rw-modal" style="max-width:360px">
+      <div class="rw-modal rw-modal-sm">
         <div class="rw-modal-header">
           <div class="rw-modal-title" id="rw-geo-modal-title">&nbsp;</div>
-          <button class="rw-modal-close" onclick="rwCloseGeoModal()">&#215;</button>
+          <button class="rw-modal-close" onclick="rwCloseGeoModal()" aria-label="Close">&#215;</button>
         </div>
-        <div class="rw-modal-body" style="padding:16px 24px">
+        <div class="rw-modal-body">
           <ul class="rw-geo-list" id="rw-geo-modal-list"></ul>
         </div>
       </div>
-    </div>
-
-    <!-- TICKER -->
-    <div class="rw-ticker-wrap">
-      <div class="rw-ticker-label">Recent</div>
-      <div class="rw-ticker-items" id="rw-ticker"></div>
-      <div class="rw-ticker-nav">
-        <button onclick="rwTickerPrev()">&#8249;</button>
-        <span id="rw-ticker-page">1/1</span>
-        <button onclick="rwTickerNext()">&#8250;</button>
-      </div>
-    </div>
-
-    <!-- FILTERS -->
-    <div class="rw-filters">
-      <select id="rw-year"></select>
-      <select id="rw-month">
-        <option value="">All Months</option>
-        <option value="01">January</option>
-        <option value="02">February</option>
-        <option value="03">March</option>
-        <option value="04">April</option>
-        <option value="05">May</option>
-        <option value="06">June</option>
-        <option value="07">July</option>
-        <option value="08">August</option>
-        <option value="09">September</option>
-        <option value="10">October</option>
-        <option value="11">November</option>
-        <option value="12">December</option>
-      </select>
-      <button class="rw-btn-search" onclick="rwSearch()">Search</button>
-      <button class="rw-btn-reset" onclick="rwReset()">Reset</button>
-    </div>
-
-    <!-- FOCUS FILTER -->
-    <div class="rw-focus-bar">
-      <span class="rw-focus-label">Focus on</span>
-      <button class="rw-focus-btn active" onclick="rwSetFocus('Run')">Runs</button>
-      <button class="rw-focus-btn" onclick="rwSetFocus('Swimming')">Swims</button>
-      <button class="rw-focus-btn" onclick="rwSetFocus('Cycling')">Cycling</button>
-      <button class="rw-focus-btn" onclick="rwSetFocus('Walk')">Walks</button>
-      <button class="rw-focus-btn" onclick="rwSetFocus('')">All</button>
-    </div>
-
-    <!-- STAT CARDS -->
-    <div class="rw-section-label" id="rw-section-label">Loading...</div>
-    <div class="rw-cards-grid" id="rw-cards"></div>
-
-    <!-- ALL-TIME RECORDS -->
-    <div class="rw-section-label" style="margin-top:24px">All-time records</div>
-    <div class="rw-cards-grid rw-records-grid" id="rw-records"></div>
-
-    <!-- RECENT RUNS -->
-    <div class="rw-recent-section">
-      <div class="rw-recent-title">Recent Runs</div>
-      <div id="rw-recent-runs">Loading...</div>
-    </div>
-
-    <!-- WEEKLY SUMMARY -->
-    <div class="rw-table-section">
-      <div class="rw-table-title">Last 8 Weeks</div>
-      <div id="rw-weekly-table">Loading...</div>
-    </div>
-
-    <!-- MONTHLY SUMMARY -->
-    <div class="rw-table-section">
-      <div class="rw-table-title">Last 12 Months</div>
-      <div id="rw-monthly-table">Loading...</div>
-    </div>
-
-    <!-- YEARLY SUMMARY -->
-    <div class="rw-table-section">
-      <div class="rw-table-title">By Year</div>
-      <div id="rw-yearly-table">Loading...</div>
     </div>
 
     <!-- RUN LIST MODAL -->
@@ -137,7 +155,7 @@
       <div class="rw-modal">
         <div class="rw-modal-header">
           <div class="rw-modal-title" id="rw-modal-title">Runs</div>
-          <button class="rw-modal-close" onclick="rwCloseModal()">&#215;</button>
+          <button class="rw-modal-close" onclick="rwCloseModal()" aria-label="Close">&#215;</button>
         </div>
         <div class="rw-modal-body">
           <table class="rw-table">
@@ -155,28 +173,23 @@
 
     <!-- LOGIN MODAL -->
     <div class="rw-modal-overlay" id="rw-login-modal" style="display:none" onclick="rwCloseLoginModal(event)">
-      <div class="rw-modal" style="max-width:360px">
+      <div class="rw-modal rw-modal-sm">
         <div class="rw-modal-header">
-          <div class="rw-modal-title">Login</div>
-          <button class="rw-modal-close" onclick="rwCloseLoginModal()">&#215;</button>
+          <div class="rw-modal-title">Log in</div>
+          <button class="rw-modal-close" onclick="rwCloseLoginModal()" aria-label="Close">&#215;</button>
         </div>
-        <div class="rw-modal-body" style="padding:24px">
-          <div style="margin-bottom:16px">
-            <label style="display:block;color:#9ca3af;font-size:12px;margin-bottom:6px">Username</label>
-                          <input id="rw-login-user" type="text" placeholder="you@example.com"
-              style="width:100%;box-sizing:border-box;background:#111827;border:1px solid #374151;color:#f1f5f9;padding:8px 12px;border-radius:6px;font-size:14px">
+        <div class="rw-modal-body padded">
+          <div class="rw-field">
+            <label class="rw-label" for="rw-login-user">Username</label>
+            <input class="rw-input" id="rw-login-user" type="text" placeholder="you@example.com" autocomplete="username">
           </div>
-          <div style="margin-bottom:24px">
-            <label style="display:block;color:#9ca3af;font-size:12px;margin-bottom:6px">Password</label>
-            <input id="rw-login-pass" type="password"
-              style="width:100%;box-sizing:border-box;background:#111827;border:1px solid #374151;color:#f1f5f9;padding:8px 12px;border-radius:6px;font-size:14px"
+          <div class="rw-field">
+            <label class="rw-label" for="rw-login-pass">Password</label>
+            <input class="rw-input" id="rw-login-pass" type="password" autocomplete="current-password"
               onkeydown="if(event.key==='Enter') rwDoLogin()">
           </div>
-          <div id="rw-login-error" style="color:#ef4444;font-size:13px;margin-bottom:12px;display:none"></div>
-          <button onclick="rwDoLogin()"
-            style="width:100%;background:#3b82f6;color:#fff;border:none;padding:10px;border-radius:6px;font-size:14px;cursor:pointer">
-            Login
-          </button>
+          <div class="rw-form-error" id="rw-login-error" style="display:none"></div>
+          <button class="rw-btn rw-btn-primary rw-btn-block" onclick="rwDoLogin()">Log in</button>
         </div>
       </div>
     </div>
@@ -190,10 +203,10 @@
       .then(data => {
         var user = data.message;
         if (user && user !== 'Guest') {
-          document.getElementById('rw-sync-garmin-btn').style.display = '';
-          document.getElementById('rw-settings-btn').style.display = '';
-          document.getElementById('rw-login-btn').style.display = 'none';
-          document.getElementById('rw-logout-btn').style.display = '';
+          document.getElementById('rw-sync-garmin-btn').hidden = false;
+          document.getElementById('rw-settings-btn').hidden = false;
+          document.getElementById('rw-login-btn').hidden = true;
+          document.getElementById('rw-logout-btn').hidden = false;
         }
       });
 
