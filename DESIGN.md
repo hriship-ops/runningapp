@@ -88,61 +88,62 @@ fonts on slow mobile connections. Hierarchy comes from size and weight, never fr
   distances line up.
 - **Stat values** are large and semibold; their **labels** are small, uppercase, letter-spaced and
   stone-coloured, and always sit *below* the value.
-- **Section titles** are sentence case, 15px semibold, with no underline bar.
+- **Section titles** are sentence case, 17px semibold, with no underline bar.
 - Never more than three sizes in one card (value, label, caption).
+- **Minimum sizes:** body text 16px, secondary text 14px, nothing below 13px (uppercase labels).
 
 ```yaml
 typography:
   display:
     fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
-    fontSize: 28px
+    fontSize: 32px
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: -0.02em
   headline-md:
     fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
-    fontSize: 20px
+    fontSize: 22px
     fontWeight: 650
     lineHeight: 1.25
     letterSpacing: -0.01em
   title:
     fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
-    fontSize: 15px
+    fontSize: 17px
     fontWeight: 600
     lineHeight: 1.3
   stat-lg:
     fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
-    fontSize: 24px
+    fontSize: 28px
     fontWeight: 650
     lineHeight: 1.1
     letterSpacing: -0.02em
     fontFeature: '"tnum" 1'
   stat-md:
     fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
-    fontSize: 19px
+    fontSize: 22px
     fontWeight: 650
     lineHeight: 1.15
     letterSpacing: -0.01em
     fontFeature: '"tnum" 1'
   body-md:
     fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
-    fontSize: 14px
+    fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
   body-sm:
     fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
-    fontSize: 13px
+    fontSize: 15px
     fontWeight: 400
     lineHeight: 1.45
     fontFeature: '"tnum" 1'
   caption:
     fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
-    fontSize: 12px
+    fontSize: 14px
     fontWeight: 400
     lineHeight: 1.4
   label-caps:
     fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
-    fontSize: 11px
+    fontSize: 13px
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: 0.08em
@@ -154,7 +155,7 @@ typography:
   detail, settings: 560px), centred, with 24px side margins (16px on phones).
 - **Spacing scale:** 4px base; use 4, 8, 12, 16, 24, 32, 48. Sections are separated by 32px; items
   inside a card by 8–12px.
-- **Grids:** stat cards use an auto-fill grid (min 160px per card) with 12px gaps; on phones that
+- **Grids:** stat cards use an auto-fill grid (min 180px per card) with 12px gaps; on phones that
   becomes two columns.
 - **Sticky header:** the top bar stays pinned and slightly translucent so the page scrolls under it.
 - **Tables** span the container, right-align numeric columns and hide secondary columns on phones.
@@ -171,7 +172,7 @@ spacing:
   3xl: 48px
   container: 1120px
   container-narrow: 880px
-  card-min: 160px
+  card-min: 180px
   gutter: 12px
   margin: 24px
   margin-mobile: 16px
@@ -267,14 +268,14 @@ components:
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
     padding: 8px 14px
-    height: 34px
+    height: 38px
   button-secondary:
     backgroundColor: "{colors.light.surface-raised}"
     textColor: "{colors.light.on-surface}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
     padding: 8px 14px
-    height: 34px
+    height: 38px
   chip:
     backgroundColor: "{colors.light.surface-raised}"
     textColor: "{colors.light.on-surface-muted}"
@@ -290,7 +291,7 @@ components:
     typography: "{typography.body-md}"
     rounded: "{rounded.md}"
     padding: 8px 12px
-    height: 38px
+    height: 42px
   activity-pill:
     backgroundColor: "{colors.primary-soft}"
     textColor: "{colors.activity.run}"
